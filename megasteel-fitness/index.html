@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Megasteel Fitness — Train Together. Get Stronger.</title>
+<meta name="description" content="Megasteel Fitness — a full-service neighbourhood gym. Strength &amp; cardio, martial arts, zumba, women's training. For every body, every goal." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fafafa;--paper:#fff;--ink:#0f0f0f;--ink-soft:#2a2a2a;--muted:#737373;--orange:#f97316;--orange-deep:#c2410c;--orange-light:#fff7ed;--line:#e5e5e5;}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Oswald',sans-serif;font-weight:700;letter-spacing:.5px;line-height:1;text-transform:uppercase}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.container{max-width:1280px;margin:0 auto;padding:0 28px}
+
+/* Nav */
+header{position:sticky;top:0;background:rgba(250,250,250,.95);backdrop-filter:blur(14px);z-index:50;border-bottom:1px solid var(--line)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;gap:18px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo .mark{width:44px;height:44px;background:var(--ink);color:var(--orange);display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-weight:700;font-size:22px;letter-spacing:1px;border-radius:8px;position:relative;overflow:hidden}
+.logo .mark::after{content:"";position:absolute;top:0;right:0;width:0;height:0;border-style:solid;border-width:0 16px 16px 0;border-color:transparent var(--orange) transparent transparent}
+.logo .text{display:flex;flex-direction:column;line-height:1.1}
+.logo .brand{font-family:'Oswald',sans-serif;font-weight:700;font-size:22px;letter-spacing:2px;color:var(--ink)}
+.logo .sub{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--orange);font-weight:700}
+.nav-links{display:flex;gap:32px}
+.nav-links a{font-size:14px;font-weight:600;color:var(--ink-soft);transition:color .15s;letter-spacing:.3px}
+.nav-links a:hover{color:var(--orange)}
+.cta{background:var(--orange);color:#fff!important;padding:11px 22px;border-radius:50px;font-size:13px;font-weight:700;letter-spacing:.5px;transition:background .2s,transform .2s,box-shadow .2s}
+.cta:hover{background:var(--orange-deep);transform:translateY(-2px);box-shadow:0 10px 20px rgba(249,115,22,.3)}
+
+/* Hero */
+.hero{padding:60px 0 100px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;top:-100px;right:-100px;width:600px;height:600px;background:var(--orange);border-radius:50%;opacity:.08;z-index:-1}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:60px;align-items:center}
+.hero-left .pill{display:inline-flex;align-items:center;gap:10px;background:var(--orange-light);color:var(--orange-deep);padding:8px 16px;border-radius:30px;font-size:12px;font-weight:700;letter-spacing:1px;margin-bottom:26px;border:1px solid #fed7aa}
+.hero-left .pill .star{color:var(--orange)}
+.hero-left h1{font-size:clamp(48px,8vw,108px);color:var(--ink);margin-bottom:24px}
+.hero-left h1 .accent{color:var(--orange);position:relative}
+.hero-left h1 .accent::after{content:"";position:absolute;left:0;right:0;bottom:8%;height:18%;background:rgba(249,115,22,.18);z-index:-1;transform:skewX(-10deg)}
+.hero-left p{font-size:18px;color:var(--muted);max-width:480px;margin-bottom:34px}
+.btn-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;padding:15px 30px;border-radius:50px;font-weight:700;font-size:14px;transition:transform .2s,box-shadow .2s;border:none;letter-spacing:.3px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.18)}
+.btn-orange{background:var(--orange)}
+.btn-orange:hover{background:var(--orange-deep);box-shadow:0 12px 28px rgba(249,115,22,.4)}
+.btn-tag{font-size:13px;color:var(--muted);font-weight:500}
+.btn-tag strong{color:var(--ink)}
+
+/* Hero visual */
+.hero-right{position:relative;height:600px}
+.hr-img{position:absolute;overflow:hidden;border-radius:24px}
+.hr-img img{width:100%;height:100%;object-fit:cover}
+.hr-1{top:0;right:0;width:78%;height:62%;box-shadow:0 30px 60px rgba(0,0,0,.15);z-index:2}
+.hr-2{bottom:0;left:0;width:55%;height:48%;box-shadow:0 20px 40px rgba(0,0,0,.12);z-index:3;border:8px solid var(--bg)}
+.hr-badge{position:absolute;bottom:18%;right:8%;background:var(--ink);color:#fff;padding:22px 24px;border-radius:18px;text-align:center;z-index:4;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.hr-badge .n{font-family:'Oswald',sans-serif;font-size:40px;color:var(--orange);font-weight:700;line-height:1;display:block}
+.hr-badge .l{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#a0a0a0;margin-top:4px;display:block}
+@media(max-width:900px){.hero-right{height:420px}.hr-badge{padding:14px 18px}.hr-badge .n{font-size:30px}}
+
+/* Stats */
+.stats{background:var(--ink);color:#fff;padding:60px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:30px;text-align:center}
+.stats-item .n{font-family:'Oswald',sans-serif;font-size:54px;color:var(--orange);font-weight:700;line-height:1;display:block;letter-spacing:1px}
+.stats-item .l{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:#a0a0a0;margin-top:8px;display:block;font-weight:700}
+
+/* Section base */
+section{padding:110px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--orange);font-weight:700;margin-bottom:18px}
+.eyebrow::before{content:"";width:30px;height:2px;background:var(--orange)}
+.section-head{margin-bottom:60px;max-width:680px}
+.section-head.center{text-align:center;margin-left:auto;margin-right:auto}
+.section-head.center .eyebrow::before{display:none}
+.section-head h2{font-size:clamp(38px,5.5vw,72px);color:var(--ink);margin-bottom:14px}
+.section-head h2 em{font-style:normal;color:var(--orange)}
+.section-head p{color:var(--muted);font-size:17px}
+
+/* Programs */
+.programs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.program-card{background:var(--paper);padding:32px 28px;border-radius:20px;border:1px solid var(--line);transition:transform .2s,border-color .2s,box-shadow .2s;position:relative;overflow:hidden}
+.program-card:hover{transform:translateY(-8px);border-color:var(--orange);box-shadow:0 24px 50px rgba(249,115,22,.12)}
+.program-card .icon{width:54px;height:54px;background:var(--orange-light);border:1px solid #fed7aa;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:20px}
+.program-card h3{font-size:24px;color:var(--ink);margin-bottom:8px;letter-spacing:1px}
+.program-card p{color:var(--muted);font-size:14.5px;margin-bottom:14px;line-height:1.6}
+.program-card .meta{display:flex;gap:14px;font-size:12px;color:var(--muted);font-weight:600;padding-top:14px;border-top:1px solid var(--line)}
+.program-card .meta strong{color:var(--ink)}
+
+/* Plans */
+.plans{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.plans-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:50px}
+.plan{background:var(--bg);padding:36px 32px;border-radius:20px;border:2px solid var(--line);position:relative;transition:transform .2s,border-color .2s}
+.plan:hover{transform:translateY(-6px)}
+.plan.featured{background:var(--ink);color:#fff;border-color:var(--ink);transform:scale(1.03)}
+.plan.featured:hover{transform:scale(1.03) translateY(-6px)}
+.plan.featured::before{content:"Best Value";position:absolute;top:-12px;right:24px;background:var(--orange);color:#fff;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:6px 14px;border-radius:30px}
+.plan h3{font-size:30px;color:var(--ink);margin-bottom:6px;letter-spacing:1px}
+.plan.featured h3{color:#fff}
+.plan .for{font-size:13px;color:var(--orange);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:22px;display:block;font-weight:700}
+.plan.featured .for{color:var(--orange)}
+.plan .price{display:flex;align-items:baseline;gap:8px;margin-bottom:24px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.plan.featured .price{border-bottom-color:#333}
+.plan .price .cur{font-size:18px;color:var(--muted);font-weight:600}
+.plan .price .num{font-family:'Oswald',sans-serif;font-size:54px;color:var(--ink);line-height:1;letter-spacing:1px;font-weight:700}
+.plan.featured .price .num{color:#fff}
+.plan .price .per{font-size:13px;color:var(--muted);font-weight:500}
+.plan.featured .price .per,.plan.featured .price .cur{color:#a0a0a0}
+.plan ul{list-style:none;margin-bottom:28px}
+.plan ul li{padding:9px 0;color:var(--ink-soft);font-size:14.5px;display:flex;align-items:flex-start;gap:10px}
+.plan.featured ul li{color:#e0e0e0}
+.plan ul li::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--orange-light);color:var(--orange-deep);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;flex-shrink:0;margin-top:2px}
+.plan ul li::before{content:"✓"}
+.plan.featured ul li::before{background:rgba(249,115,22,.2)}
+.plan .join{display:block;text-align:center;padding:14px;background:var(--orange);color:#fff;font-weight:700;letter-spacing:.5px;font-size:14px;border-radius:50px;transition:background .2s}
+.plan .join:hover{background:var(--orange-deep)}
+.plan.featured .join{background:#fff;color:var(--ink)}
+.plan.featured .join:hover{background:var(--orange);color:#fff}
+
+/* Facility */
+.facility{background:var(--orange-light)}
+.facility-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.facility-img{position:relative}
+.facility-img img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:24px}
+.facility-text h2{font-size:clamp(36px,5vw,56px);color:var(--ink);margin-bottom:20px}
+.facility-text h2 em{font-style:normal;color:var(--orange)}
+.facility-text p{color:var(--ink-soft);font-size:16.5px;margin-bottom:18px}
+.facility-features{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+.ff{display:flex;align-items:center;gap:12px;padding:14px;background:var(--paper);border-radius:14px;border:1px solid #fed7aa}
+.ff .ic{width:38px;height:38px;background:var(--orange);color:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.ff span{font-size:14px;font-weight:600;color:var(--ink)}
+@media(max-width:768px){.facility-grid,.facility-features{grid-template-columns:1fr}}
+
+/* Gallery */
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;grid-auto-rows:200px}
+.gallery-grid .g{overflow:hidden;border-radius:18px}
+.gallery-grid .g img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.gallery-grid .g:hover img{transform:scale(1.05)}
+.g.wide{grid-column:span 2}
+.g.tall{grid-row:span 2}
+@media(max-width:768px){.gallery-grid{grid-template-columns:repeat(2,1fr)}.g.wide,.g.tall{grid-column:auto;grid-row:auto}}
+
+/* CTA */
+.cta-section{background:var(--ink);color:#fff;padding:90px 0;text-align:center;position:relative;overflow:hidden}
+.cta-section::before{content:"";position:absolute;top:50%;left:5%;width:200px;height:200px;background:var(--orange);border-radius:50%;opacity:.15;transform:translateY(-50%);filter:blur(40px)}
+.cta-section::after{content:"";position:absolute;top:50%;right:5%;width:200px;height:200px;background:var(--orange);border-radius:50%;opacity:.15;transform:translateY(-50%);filter:blur(40px)}
+.cta-section h2{font-size:clamp(38px,6vw,72px);color:#fff;margin-bottom:18px}
+.cta-section h2 em{font-style:normal;color:var(--orange)}
+.cta-section p{color:#a0a0a0;font-size:17px;margin-bottom:34px;max-width:520px;margin-left:auto;margin-right:auto}
+
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.contact-card{padding:30px 24px;background:var(--paper);border:1px solid var(--line);border-radius:20px;text-align:center;transition:transform .2s,border-color .2s,box-shadow .2s}
+.contact-card:hover{transform:translateY(-4px);border-color:var(--orange);box-shadow:0 18px 40px rgba(249,115,22,.12)}
+.contact-card .ic{width:54px;height:54px;background:var(--orange-light);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;margin:0 auto 14px}
+.contact-card h3{font-size:12px;color:var(--muted);font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:8px;font-family:'Plus Jakarta Sans',sans-serif}
+.contact-card p,.contact-card a{font-family:'Oswald',sans-serif;font-size:22px;color:var(--ink);font-weight:600;letter-spacing:1px}
+.contact-card a:hover{color:var(--orange)}
+
+footer{background:var(--ink);color:#737373;padding:30px 0;text-align:center;font-size:13px;letter-spacing:.5px}
+footer em{color:var(--orange);font-style:normal}
+
+@media(max-width:900px){
+.nav-links{display:none}
+.hero-grid{grid-template-columns:1fr;gap:48px}
+section,.hero{padding:70px 0}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <div class="logo">
+        <div class="mark">M</div>
+        <div class="text">
+          <span class="brand">MEGASTEEL</span>
+          <span class="sub">Fitness</span>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#programs">Programs</a>
+        <a href="#plans">Plans</a>
+        <a href="#facility">Facility</a>
+        <a href="#contact">Visit</a>
+      </div>
+      <a href="tel:+919836951725" class="cta">Join Free Trial</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-left">
+      <span class="pill"><span class="star">★</span> 4.7 Rated · 489+ Active Members</span>
+      <h1>Train together.<br>Get <span class="accent">stronger</span>.</h1>
+      <p>Megasteel is your friendly neighbourhood fitness studio — strength, cardio, martial arts, zumba, women's training. Built for every body, every goal.</p>
+      <div class="btn-row">
+        <a href="#plans" class="btn btn-orange">Start Free Trial →</a>
+        <a href="#programs" class="btn">Explore Programs</a>
+      </div>
+      <p class="btn-tag" style="margin-top:20px"><strong>Open 7 days</strong> · 5 AM — 11 PM · Beginners welcome</p>
+    </div>
+    <div class="hero-right">
+      <div class="hr-img hr-1"><img src="./images/unnamed (4).webp" alt="Inside Megasteel Fitness"></div>
+      <div class="hr-img hr-2"><img src="./images/unnamed (2).webp" alt="Trainer with member"></div>
+      <div class="hr-badge">
+        <span class="n">8+</span>
+        <span class="l">Years Strong</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stats-item"><span class="n">4.7 ★</span><span class="l">Google Rating</span></div>
+      <div class="stats-item"><span class="n">489+</span><span class="l">Reviews</span></div>
+      <div class="stats-item"><span class="n">6+</span><span class="l">Programs</span></div>
+      <div class="stats-item"><span class="n">7</span><span class="l">Days a Week</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">Welcome to Megasteel</span>
+      <h2>Strong starts <em>here.</em></h2>
+      <p>A full-service fitness center where everyone — first-timers, regulars, athletes — trains side by side.</p>
+    </div>
+  </div>
+</section>
+
+<section id="programs" style="padding-top:0">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Our Programs</span>
+      <h2>One gym. <em>Many ways to train.</em></h2>
+      <p>Pick what fits your goal — or mix them all.</p>
+    </div>
+    <div class="programs-grid">
+
+      <div class="program-card">
+        <div class="icon">💪</div>
+        <h3>Strength Training</h3>
+        <p>Plate-loaded machines, free weights, cable stations — the complete strength floor.</p>
+        <div class="meta"><span>All levels</span><span>·</span><span><strong>5 AM — 11 PM</strong></span></div>
+      </div>
+
+      <div class="program-card">
+        <div class="icon">🏃</div>
+        <h3>Cardio Floor</h3>
+        <p>Treadmills, ellipticals, spin bikes — burn fat &amp; build endurance.</p>
+        <div class="meta"><span>All levels</span><span>·</span><span><strong>Open Floor</strong></span></div>
+      </div>
+
+      <div class="program-card">
+        <div class="icon">🥊</div>
+        <h3>Martial Arts</h3>
+        <p>Self-defense, kickboxing, and structured combat training in our dedicated studio.</p>
+        <div class="meta"><span>Mon · Wed · Fri</span><span>·</span><span><strong>Studio</strong></span></div>
+      </div>
+
+      <div class="program-card">
+        <div class="icon">💃</div>
+        <h3>Zumba &amp; Dance Fit</h3>
+        <p>High-energy group classes for cardio &amp; coordination. Pure fun, full sweat.</p>
+        <div class="meta"><span>Tue · Thu · Sat</span><span>·</span><span><strong>Group</strong></span></div>
+      </div>
+
+      <div class="program-card">
+        <div class="icon">🌸</div>
+        <h3>Women's Training</h3>
+        <p>Women-only sessions with female trainers — strength, weight loss &amp; fitness.</p>
+        <div class="meta"><span>Daily slot</span><span>·</span><span><strong>Female Trainer</strong></span></div>
+      </div>
+
+      <div class="program-card">
+        <div class="icon">👤</div>
+        <h3>Personal Training</h3>
+        <p>One-on-one with a certified coach. Custom program, real accountability.</p>
+        <div class="meta"><span>By appointment</span><span>·</span><span><strong>1-on-1</strong></span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="plans" class="plans">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">Membership</span>
+      <h2>Pick a <em>plan</em> that fits.</h2>
+      <p>Three flexible plans — every one includes full floor access and all group classes.</p>
+    </div>
+    <div class="plans-grid">
+
+      <div class="plan">
+        <h3>BASIC</h3>
+        <span class="for">Try it out</span>
+        <div class="price"><span class="cur">₹</span><span class="num">999</span><span class="per">/ month</span></div>
+        <ul>
+          <li>Full gym floor access</li>
+          <li>Cardio &amp; strength zones</li>
+          <li>Locker &amp; shower</li>
+          <li>Diet consultation</li>
+        </ul>
+        <a href="tel:+919836951725" class="join">Choose Basic →</a>
+      </div>
+
+      <div class="plan featured">
+        <h3>ACTIVE</h3>
+        <span class="for">★ Best Value</span>
+        <div class="price"><span class="cur">₹</span><span class="num">2,499</span><span class="per">/ quarter</span></div>
+        <ul>
+          <li>Everything in Basic</li>
+          <li>All group classes (Zumba, MA)</li>
+          <li>Women's training included</li>
+          <li>Custom workout plan</li>
+          <li>Monthly progress check</li>
+        </ul>
+        <a href="tel:+919836951725" class="join">Choose Active →</a>
+      </div>
+
+      <div class="plan">
+        <h3>ANNUAL</h3>
+        <span class="for">All-In Saver</span>
+        <div class="price"><span class="cur">₹</span><span class="num">8,499</span><span class="per">/ year</span></div>
+        <ul>
+          <li>Everything in Active</li>
+          <li>6 PT sessions/month</li>
+          <li>Custom nutrition plan</li>
+          <li>Body composition tests</li>
+          <li>2 months FREE vs monthly</li>
+        </ul>
+        <a href="tel:+919836951725" class="join">Choose Annual →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="facility" class="facility">
+  <div class="container">
+    <div class="facility-grid">
+      <div class="facility-img">
+        <img src="./images/unnamed (3).webp" alt="Megasteel facility">
+      </div>
+      <div class="facility-text">
+        <span class="eyebrow">Our Facility</span>
+        <h2>Built for <em>every</em> kind of workout.</h2>
+        <p>A bright, air-conditioned strength &amp; cardio floor. A dedicated martial arts &amp; group class studio. Locker rooms with showers. Friendly staff. Music that keeps you moving.</p>
+        <div class="facility-features">
+          <div class="ff"><div class="ic">❄</div><span>Fully air-conditioned</span></div>
+          <div class="ff"><div class="ic">🚿</div><span>Showers &amp; lockers</span></div>
+          <div class="ff"><div class="ic">🅿</div><span>Free parking</span></div>
+          <div class="ff"><div class="ic">📶</div><span>Free Wi-Fi</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">Gallery</span>
+      <h2>Inside <em>Megasteel.</em></h2>
+      <p>The floor, the studio, the team.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="g wide"><img src="./images/unnamed (4).webp" alt=""></div>
+      <div class="g"><img src="./images/unnamed (3).webp" alt=""></div>
+      <div class="g tall"><img src="./images/unnamed (2).webp" alt=""></div>
+      <div class="g"><img src="./images/unnamed (1).webp" alt=""></div>
+      <div class="g"><img src="./images/unnamed (6).webp" alt=""></div>
+      <div class="g"><img src="./images/unnamed.webp" alt=""></div>
+      <div class="g"><img src="./images/unnamed (7).webp" alt=""></div>
+      <div class="g wide"><img src="./images/unnamed (10).webp" alt=""></div>
+      <div class="g"><img src="./images/unnamed (8).webp" alt=""></div>
+      <div class="g"><img src="./images/unnamed (11).webp" alt=""></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <h2>Your first session is <em>on us.</em></h2>
+    <p>Come in, take a tour, try a workout. No commitment, no joining fee — just see if Megasteel feels right.</p>
+    <a href="tel:+919836951725" class="btn btn-orange">Book Free Trial →</a>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">Visit Us</span>
+      <h2>Find your <em>nearest Megasteel.</em></h2>
+      <p>Walk in any day — bring your shoes, we'll handle the rest.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="ic">📞</div>
+        <h3>Call</h3>
+        <p><a href="tel:+919836951725">+91 98369 51725</a></p>
+      </div>
+      <div class="contact-card">
+        <div class="ic">📍</div>
+        <h3>Location</h3>
+        <p><a href="https://www.google.com/maps/place/MEGASTEEL+FITNESS" target="_blank">Maps →</a></p>
+      </div>
+      <div class="contact-card">
+        <div class="ic">🕐</div>
+        <h3>Open Hours</h3>
+        <p>5 AM — 11 PM</p>
+      </div>
+      <div class="contact-card">
+        <div class="ic">★</div>
+        <h3>Rated</h3>
+        <p>4.7 / 489</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© Megasteel Fitness · <em>Train Together. Get Stronger.</em></footer>
+
+</body>
+</html>

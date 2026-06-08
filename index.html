@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gym Demos — Website Samples</title>
+<meta name="description" content="Single-page website demos built for gym leads." />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:#0a0a0a;color:#fff;min-height:100vh;line-height:1.6}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 20% 20%,rgba(168,85,247,.12),transparent 40%),radial-gradient(circle at 80% 80%,rgba(249,115,22,.1),transparent 40%);z-index:0}
+body > *{position:relative;z-index:1}
+.wrap{max-width:1200px;margin:0 auto;padding:80px 24px}
+header{text-align:center;margin-bottom:60px}
+header h1{font-size:clamp(36px,5vw,56px);font-weight:800;margin-bottom:14px;letter-spacing:-1px;background:linear-gradient(135deg,#fde047,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{color:#a0a0aa;font-size:18px;max-width:620px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:24px}
+.card{background:#161616;border-radius:18px;overflow:hidden;border:1px solid #2a2a2a;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-6px);border-color:#444}
+.card .img{width:100%;height:220px;background-size:cover;background-position:center}
+.card-body{padding:24px}
+.card .style-chip{display:inline-block;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#fde047;background:rgba(253,224,71,.1);border:1px solid rgba(253,224,71,.25);padding:4px 10px;border-radius:20px;margin-bottom:12px;font-weight:600}
+.card h3{font-size:24px;font-weight:700;margin-bottom:6px}
+.card .meta{color:#a0a0aa;font-size:14px;margin-bottom:16px}
+.card a.view{display:inline-block;background:#fff;color:#0a0a0a;padding:11px 22px;border-radius:30px;text-decoration:none;font-weight:600;font-size:14px;transition:opacity .2s,transform .2s}
+.card a.view:hover{opacity:.85;transform:translateY(-1px)}
+footer{text-align:center;margin-top:80px;color:#555;font-size:13px;letter-spacing:1px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Gym Website Demos</h1>
+    <p>Single-page website samples built for three Kolkata gyms. Each one styled differently to match the gym's vibe — fast, mobile-responsive, ready to ship.</p>
+  </header>
+  <div class="grid">
+
+    <div class="card">
+      <div class="img" style="background-image:url('./gymcarnation/images/unnamed.webp')"></div>
+      <div class="card-body">
+        <span class="style-chip">Premium · Dark · Neon</span>
+        <h3>Gymcarnation</h3>
+        <div class="meta">Premium Studio · Branded Equipment · 4.9 ★</div>
+        <a href="./gymcarnation/" class="view">View Demo →</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img" style="background-image:url('./sas-fitness/images/unnamed (7).webp')"></div>
+      <div class="card-body">
+        <span class="style-chip">Hardcore · Industrial</span>
+        <h3>SAS Fitness Plus</h3>
+        <div class="meta">Strength Gym · Est. 2007 · 4.9 ★</div>
+        <a href="./sas-fitness/" class="view">View Demo →</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="img" style="background-image:url('./megasteel-fitness/images/unnamed (4).webp')"></div>
+      <div class="card-body">
+        <span class="style-chip">Athletic · Modern · Friendly</span>
+        <h3>Megasteel Fitness</h3>
+        <div class="meta">Full-Service Gym · Multi-Program · 4.7 ★</div>
+        <a href="./megasteel-fitness/" class="view">View Demo →</a>
+      </div>
+    </div>
+
+  </div>
+  <footer>Demo sites · Built for outreach · Each gym, its own design</footer>
+</div>
+</body>
+</html>

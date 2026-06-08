@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gymcarnation — Premium Fitness Studio · Rise. Train. Repeat.</title>
+<meta name="description" content="Gymcarnation — premium fitness studio with branded equipment, certified trainers, group classes, and personal training programs." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0612;--bg-2:#16092b;--ink:#fff;--muted:#a098b5;--purple:#a855f7;--purple-deep:#7a25cf;--yellow:#fde047;--yellow-deep:#eab308;--line:rgba(168,85,247,.15);}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Bebas Neue',sans-serif;font-weight:400;letter-spacing:2px;line-height:1;text-transform:uppercase}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.container{max-width:1280px;margin:0 auto;padding:0 28px}
+
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:
+  radial-gradient(circle at 15% 10%,rgba(168,85,247,.25),transparent 40%),
+  radial-gradient(circle at 85% 60%,rgba(253,224,71,.1),transparent 40%),
+  radial-gradient(circle at 50% 90%,rgba(122,37,207,.2),transparent 50%)}
+body > *{position:relative;z-index:1}
+
+/* Nav */
+header{position:sticky;top:0;background:rgba(10,6,18,.82);backdrop-filter:blur(14px);z-index:50;border-bottom:1px solid var(--line)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{display:flex;align-items:center;gap:14px}
+.logo .mark{width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--purple),var(--purple-deep));border-radius:50%;color:var(--yellow);font-family:'Bebas Neue',sans-serif;font-size:24px;box-shadow:0 0 20px rgba(168,85,247,.5)}
+.logo .text{display:flex;flex-direction:column;line-height:1}
+.logo .brand{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:3px;color:#fff}
+.logo .sub{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--purple);margin-top:4px}
+.nav-links{display:flex;gap:32px}
+.nav-links a{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:2px;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--yellow)}
+.cta{background:var(--yellow);color:var(--bg-2)!important;padding:12px 22px;border-radius:0;font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;transition:background .2s,transform .2s;clip-path:polygon(8% 0,100% 0,92% 100%,0 100%)}
+.cta:hover{background:#fff;transform:translateY(-2px)}
+
+/* Hero */
+.hero{min-height:90vh;display:flex;align-items:center;padding:60px 0;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('./images/unnamed.webp') center/cover;opacity:.35;filter:saturate(1.2)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 5%,transparent 60%),linear-gradient(0deg,var(--bg) 5%,transparent 30%);z-index:1;pointer-events:none}
+.hero-content{position:relative;z-index:2;max-width:760px}
+.hero .pill{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--yellow);margin-bottom:28px;padding:8px 18px;border:1px solid var(--yellow);border-radius:0;background:rgba(253,224,71,.08);clip-path:polygon(8% 0,100% 0,92% 100%,0 100%)}
+.hero .pill::before{content:"";width:8px;height:8px;background:var(--yellow);border-radius:50%;box-shadow:0 0 10px var(--yellow);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.3)}}
+.hero h1{font-size:clamp(58px,11vw,150px);margin-bottom:24px;color:#fff;line-height:.95;letter-spacing:2px}
+.hero h1 .gradient{background:linear-gradient(135deg,var(--yellow),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent;display:block}
+.hero p{font-size:clamp(16px,1.6vw,19px);color:#c5bedb;max-width:520px;margin-bottom:40px;font-weight:300}
+.btn-row{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--yellow);color:var(--bg-2);padding:16px 32px;font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:13px;transition:transform .2s,box-shadow .2s;border:none;clip-path:polygon(6% 0,100% 0,94% 100%,0 100%)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(253,224,71,.3)}
+.btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.3);clip-path:none}
+.btn-ghost:hover{background:#fff;color:var(--bg-2);border-color:#fff;box-shadow:0 10px 30px rgba(255,255,255,.2)}
+
+/* Marquee */
+.marquee{background:var(--yellow);color:var(--bg-2);overflow:hidden;padding:14px 0;border-top:2px solid var(--bg-2);border-bottom:2px solid var(--bg-2);transform:rotate(-1.5deg);margin:-30px 0 0;position:relative;z-index:3}
+.marquee-track{display:flex;gap:48px;white-space:nowrap;animation:scroll 22s linear infinite;font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:4px}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.marquee-track span{display:flex;align-items:center;gap:48px}
+.marquee-track span::after{content:"✦";color:var(--purple-deep)}
+
+/* Section base */
+section{padding:110px 0;position:relative}
+.eyebrow{display:inline-block;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--yellow);margin-bottom:18px;font-weight:700;padding:6px 14px;border:1px solid rgba(253,224,71,.3);background:rgba(253,224,71,.06)}
+.section-head{margin-bottom:70px;max-width:680px}
+.section-head.center{text-align:center;margin-left:auto;margin-right:auto}
+.section-head h2{font-size:clamp(42px,6vw,80px);color:#fff;margin-bottom:18px}
+.section-head h2 .pop{color:var(--yellow)}
+.section-head p{color:var(--muted);font-size:17px;font-weight:300}
+
+/* Stats */
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin-top:50px;padding-top:50px;border-top:1px solid var(--line)}
+.stat{padding:24px;background:rgba(168,85,247,.06);border:1px solid var(--line);transition:border-color .2s,transform .2s}
+.stat:hover{border-color:var(--purple);transform:translateY(-4px)}
+.stat .num{font-family:'Bebas Neue',sans-serif;font-size:54px;color:var(--yellow);line-height:1;display:block;margin-bottom:6px;letter-spacing:2px}
+.stat .lbl{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);font-weight:600}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:center}
+.about-img{position:relative}
+.about-img img{width:100%;aspect-ratio:4/5;object-fit:cover;border:1px solid var(--line)}
+.about-img::before{content:"";position:absolute;top:-12px;left:-12px;right:24px;bottom:24px;border:2px solid var(--purple);z-index:-1}
+.about-text h2{font-size:clamp(38px,5vw,64px);margin-bottom:24px}
+.about-text h2 em{font-style:normal;color:var(--yellow)}
+.about-text p{color:var(--muted);font-size:16.5px;margin-bottom:18px}
+
+/* Plans */
+.plans{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative}
+.plans-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:50px}
+.plan{background:rgba(10,6,18,.6);border:1px solid var(--line);padding:40px 32px;position:relative;transition:transform .25s,border-color .25s}
+.plan:hover{transform:translateY(-6px);border-color:var(--purple)}
+.plan.featured{border-color:var(--yellow);background:linear-gradient(180deg,rgba(253,224,71,.08),transparent)}
+.plan.featured::before{content:"Most Popular";position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--yellow);color:var(--bg-2);font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:3px;padding:5px 18px}
+.plan h3{font-size:32px;color:#fff;margin-bottom:8px}
+.plan .for{font-size:12px;color:var(--purple);letter-spacing:2px;text-transform:uppercase;margin-bottom:22px;display:block}
+.plan .price{display:flex;align-items:baseline;gap:6px;margin-bottom:28px;padding-bottom:28px;border-bottom:1px solid var(--line)}
+.plan .price .num{font-family:'Bebas Neue',sans-serif;font-size:64px;color:var(--yellow);line-height:1;letter-spacing:1px}
+.plan .price .per{font-size:13px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase}
+.plan ul{list-style:none;margin-bottom:30px}
+.plan ul li{padding:9px 0;color:#d8d0e8;font-size:14.5px;display:flex;align-items:center;gap:10px}
+.plan ul li::before{content:"✓";color:var(--yellow);font-weight:700;font-size:16px}
+.plan .join{display:block;text-align:center;padding:14px;background:var(--purple);color:#fff;font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:13px;transition:background .2s}
+.plan.featured .join{background:var(--yellow);color:var(--bg-2)}
+.plan .join:hover{background:var(--purple-deep)}
+.plan.featured .join:hover{background:#fff}
+
+/* Classes */
+.class-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.class-card{aspect-ratio:1/1;background:rgba(168,85,247,.06);border:1px solid var(--line);padding:28px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .2s,border-color .2s,background .2s;position:relative;overflow:hidden}
+.class-card:hover{transform:translateY(-6px);border-color:var(--yellow);background:rgba(253,224,71,.05)}
+.class-card .num{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--purple);letter-spacing:2px}
+.class-card h3{font-size:30px;color:#fff;margin-bottom:6px}
+.class-card p{font-size:13px;color:var(--muted);line-height:1.5}
+
+/* Equipment */
+.equip-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;grid-auto-rows:220px}
+.equip{overflow:hidden;border:1px solid var(--line);position:relative;transition:transform .2s}
+.equip:hover{transform:translateY(-4px);border-color:var(--purple)}
+.equip img{width:100%;height:100%;object-fit:cover;transition:transform .5s,filter .4s;filter:saturate(.9)}
+.equip:hover img{transform:scale(1.05);filter:saturate(1.2)}
+.equip .label{position:absolute;left:14px;bottom:14px;background:rgba(10,6,18,.85);color:var(--yellow);padding:6px 12px;font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:2px}
+.equip.wide{grid-column:span 2}
+.equip.tall{grid-row:span 2}
+@media(max-width:768px){.equip-grid{grid-template-columns:repeat(2,1fr)}.equip.wide,.equip.tall{grid-column:auto;grid-row:auto}}
+
+/* Trainers */
+.trainers{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.trainer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.trainer{background:rgba(168,85,247,.05);border:1px solid var(--line);transition:transform .2s,border-color .2s}
+.trainer:hover{transform:translateY(-6px);border-color:var(--purple)}
+.trainer .img-wrap{aspect-ratio:4/5;overflow:hidden}
+.trainer img{width:100%;height:100%;object-fit:cover}
+.trainer-body{padding:24px}
+.trainer h3{font-size:26px;color:#fff;margin-bottom:4px}
+.trainer .role{font-size:11px;color:var(--yellow);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:14px;display:block;font-weight:700}
+.trainer p{font-size:14px;color:var(--muted);line-height:1.55}
+
+/* CTA */
+.cta-section{background:linear-gradient(135deg,var(--purple-deep),var(--purple));padding:90px 0;text-align:center;position:relative;overflow:hidden}
+.cta-section::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(135deg,transparent 0 24px,rgba(255,255,255,.04) 24px 25px);pointer-events:none}
+.cta-section h2{font-size:clamp(40px,6vw,72px);color:#fff;margin-bottom:18px}
+.cta-section h2 em{font-style:normal;color:var(--yellow)}
+.cta-section p{color:rgba(255,255,255,.85);font-size:18px;max-width:520px;margin:0 auto 32px;font-weight:300}
+
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.contact-card{padding:32px 24px;background:rgba(168,85,247,.06);border:1px solid var(--line);text-align:center;transition:border-color .2s,transform .2s}
+.contact-card:hover{border-color:var(--yellow);transform:translateY(-4px)}
+.contact-card .ic{font-size:30px;margin-bottom:14px;color:var(--yellow)}
+.contact-card h3{font-family:'Inter',sans-serif;font-size:12px;color:var(--purple);font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:10px}
+.contact-card p,.contact-card a{font-family:'Bebas Neue',sans-serif;font-size:22px;color:#fff;letter-spacing:1.5px}
+.contact-card a:hover{color:var(--yellow)}
+
+footer{background:#05030b;color:#6b6377;padding:30px 0;text-align:center;font-size:11px;letter-spacing:3px;text-transform:uppercase;border-top:1px solid var(--line)}
+footer em{color:var(--yellow);font-style:normal}
+
+@media(max-width:900px){
+.nav-links{display:none}
+.about-grid{grid-template-columns:1fr;gap:48px}
+section,.hero{padding:70px 0}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <div class="logo">
+        <div class="mark">G</div>
+        <div class="text">
+          <span class="brand">GYMCARNATION</span>
+          <span class="sub">Premium Fitness</span>
+        </div>
+      </div>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#plans">Plans</a>
+        <a href="#classes">Classes</a>
+        <a href="#trainers">Trainers</a>
+        <a href="#contact">Visit</a>
+      </div>
+      <a href="tel:+918961830200" class="cta">Join Now</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="container hero-content">
+    <span class="pill">★ 4.9 Rated · 379+ Members</span>
+    <h1>Rise.<br>Train.<br><span class="gradient">Repeat.</span></h1>
+    <p>A premium fitness studio built for serious results — branded equipment, certified coaches, and a community that shows up every single day.</p>
+    <div class="btn-row">
+      <a href="#plans" class="btn">View Plans →</a>
+      <a href="tel:+918961830200" class="btn btn-ghost">Free Trial Day</a>
+    </div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>★ Premium Equipment ★ Certified Trainers ★ Free Trial ★ AC Studio ★ Personal Training ★ Group Classes ★</span>
+    <span>★ Premium Equipment ★ Certified Trainers ★ Free Trial ★ AC Studio ★ Personal Training ★ Group Classes ★</span>
+  </div>
+</div>
+
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img">
+        <img src="./images/unnamed (3).webp" alt="Inside Gymcarnation">
+      </div>
+      <div class="about-text">
+        <span class="eyebrow">About Us</span>
+        <h2>Built for those who <em>show up.</em></h2>
+        <p>Gymcarnation is a full-service premium gym — every dumbbell, every plate, every machine carries the phoenix mark. We invested in the equipment so you can invest in the work.</p>
+        <p>Functional turf, strength zone, cardio floor, group class studio — all under one AC roof. Certified coaches lead every session. Personal training, group HIIT, calisthenics, and weights, every day of the week.</p>
+        <div class="stats-row">
+          <div class="stat"><span class="num">4.9 ★</span><span class="lbl">Google Rating</span></div>
+          <div class="stat"><span class="num">379+</span><span class="lbl">Active Members</span></div>
+          <div class="stat"><span class="num">6 Days</span><span class="lbl">A Week</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="plans" class="plans">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">Membership Plans</span>
+      <h2>Pick your <span class="pop">level.</span></h2>
+      <p>Pay-as-you-go to annual commitment. Every plan unlocks the full floor and group classes.</p>
+    </div>
+    <div class="plans-grid">
+
+      <div class="plan">
+        <h3>Starter</h3>
+        <span class="for">Try it out</span>
+        <div class="price"><span class="num">₹1,499</span><span class="per">/ month</span></div>
+        <ul>
+          <li>Full gym floor access</li>
+          <li>Locker &amp; shower facilities</li>
+          <li>Diet chart consultation</li>
+          <li>1 group class per week</li>
+        </ul>
+        <a href="tel:+918961830200" class="join">Join Starter →</a>
+      </div>
+
+      <div class="plan featured">
+        <h3>Performance</h3>
+        <span class="for">Most chosen</span>
+        <div class="price"><span class="num">₹3,799</span><span class="per">/ quarter</span></div>
+        <ul>
+          <li>Everything in Starter</li>
+          <li>Unlimited group classes</li>
+          <li>Personalized workout plan</li>
+          <li>Monthly progress review</li>
+          <li>Functional turf access</li>
+        </ul>
+        <a href="tel:+918961830200" class="join">Join Performance →</a>
+      </div>
+
+      <div class="plan">
+        <h3>Transformation</h3>
+        <span class="for">All-in</span>
+        <div class="price"><span class="num">₹11,999</span><span class="per">/ year</span></div>
+        <ul>
+          <li>Everything in Performance</li>
+          <li>8 PT sessions/month</li>
+          <li>Custom nutrition plan</li>
+          <li>Body composition tests</li>
+          <li>Priority booking</li>
+        </ul>
+        <a href="tel:+918961830200" class="join">Join Transformation →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="classes">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">Classes &amp; Programs</span>
+      <h2>Train your <span class="pop">way.</span></h2>
+      <p>From beginner-friendly group HIIT to advanced strength programs — there's a class for every goal.</p>
+    </div>
+    <div class="class-grid">
+      <div class="class-card"><span class="num">01</span><div><h3>HIIT</h3><p>High-intensity interval training. 45-min, full-body burn.</p></div></div>
+      <div class="class-card"><span class="num">02</span><div><h3>Strength</h3><p>Compound lifts, progressive overload. Build the base.</p></div></div>
+      <div class="class-card"><span class="num">03</span><div><h3>Functional</h3><p>Movement, mobility, kettlebells. Train for life.</p></div></div>
+      <div class="class-card"><span class="num">04</span><div><h3>Calisthenics</h3><p>Bodyweight mastery on the outdoor turf.</p></div></div>
+      <div class="class-card"><span class="num">05</span><div><h3>Cardio Burn</h3><p>Treadmill intervals + air bike circuits.</p></div></div>
+      <div class="class-card"><span class="num">06</span><div><h3>Personal Training</h3><p>One-on-one with a certified coach.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="trainers" id="trainers">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">The Team</span>
+      <h2>Coached by <span class="pop">pros.</span></h2>
+      <p>Certified, experienced, and obsessed with your results.</p>
+    </div>
+    <div class="trainer-grid">
+      <div class="trainer">
+        <div class="img-wrap"><img src="./images/unnamed (4).webp" alt="Head Coach"></div>
+        <div class="trainer-body">
+          <h3>The Head Coach</h3>
+          <span class="role">Strength &amp; Conditioning</span>
+          <p>10+ years coaching. Specialty: hypertrophy programming &amp; competition prep.</p>
+        </div>
+      </div>
+      <div class="trainer">
+        <div class="img-wrap"><img src="./images/unnamed (8).webp" alt="Calisthenics Coach"></div>
+        <div class="trainer-body">
+          <h3>Calisthenics Coach</h3>
+          <span class="role">Bodyweight &amp; Mobility</span>
+          <p>Lead instructor for the outdoor turf program — pull-ups, mobility, advanced bodyweight.</p>
+        </div>
+      </div>
+      <div class="trainer">
+        <div class="img-wrap"><img src="./images/unnamed.webp" alt="Performance Coach"></div>
+        <div class="trainer-body">
+          <h3>Performance Coach</h3>
+          <span class="role">HIIT &amp; Fat Loss</span>
+          <p>Leads the high-intensity group classes &amp; transformation programs.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="equipment">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">The Floor</span>
+      <h2>Every weight, <span class="pop">branded.</span></h2>
+      <p>Premium plate-loaded, cardio &amp; cable equipment — chosen, not improvised.</p>
+    </div>
+    <div class="equip-grid">
+      <div class="equip wide"><img src="./images/unnamed (2).webp" alt=""><span class="label">Branded Dumbbells</span></div>
+      <div class="equip"><img src="./images/unnamed (1).webp" alt=""><span class="label">Cardio Zone</span></div>
+      <div class="equip"><img src="./images/unnamed (5).webp" alt=""><span class="label">Cable Stack</span></div>
+      <div class="equip"><img src="./images/unnamed (6).webp" alt=""><span class="label">Strength Floor</span></div>
+      <div class="equip tall"><img src="./images/unnamed (8).webp" alt=""><span class="label">Calisthenics Turf</span></div>
+      <div class="equip"><img src="./images/unnamed (10).webp" alt=""><span class="label">Free Weights</span></div>
+      <div class="equip"><img src="./images/unnamed (12).webp" alt=""><span class="label">Locker Rooms</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <h2>Your first day is <em>on us.</em></h2>
+    <p>Walk in for a free trial session — no commitment, no questions. Just bring your shoes.</p>
+    <a href="tel:+918961830200" class="btn">Book Free Trial →</a>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">Find Us</span>
+      <h2>Start <span class="pop">today.</span></h2>
+      <p>Walk in, call ahead, or message us — we open early and close late.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="ic">📞</div>
+        <h3>Call</h3>
+        <p><a href="tel:+918961830200">+91 89618 30200</a></p>
+      </div>
+      <div class="contact-card">
+        <div class="ic">📍</div>
+        <h3>Location</h3>
+        <p><a href="https://www.google.com/maps/place/Gymcarnation" target="_blank">Maps →</a></p>
+      </div>
+      <div class="contact-card">
+        <div class="ic">🕐</div>
+        <h3>Hours</h3>
+        <p>5 AM — 11 PM</p>
+      </div>
+      <div class="contact-card">
+        <div class="ic">★</div>
+        <h3>Rated</h3>
+        <p>4.9 / 379</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© Gymcarnation · <em>Rise. Train. Repeat.</em></footer>
+
+</body>
+</html>
